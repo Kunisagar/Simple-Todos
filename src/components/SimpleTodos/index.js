@@ -23,20 +23,35 @@ class SimpleTodos extends Component {
       {id: 8, title: 'Get essentials for Sunday car wash', completed: false},
     ],
     newTodoTitle: '',
-    newTodoCount: 1,
   }
 
   handleAddTodo = () => {
-    const {newTodoTitle, newTodoCount} = this.state
-    const newTodos = Array.from({length: newTodoCount}, (_, i) => ({
+    const {newTodoTitle} = this.state
+
+    if (newTodoTitle.trim() === '') return
+
+    const words = newTodoTitle.trim().split(' ')
+    const lastWord = words[words.length - 1]
+
+    let count = 1
+    let title = newTodoTitle
+
+    const number = Number(lastWord)
+
+    if (!Number.isNaN(number)) {
+      count = number
+      title = words.slice(0, -1).join(' ')
+    }
+
+    const newTodos = Array.from({length: count}, (_, i) => ({
       id: Date.now() + i,
-      title: newTodoTitle,
+      title,
       completed: false,
     }))
+
     this.setState(prevState => ({
       todosList: [...prevState.todosList, ...newTodos],
       newTodoTitle: '',
-      newTodoCount: 1,
     }))
   }
 
@@ -58,8 +73,16 @@ class SimpleTodos extends Component {
     this.setState({todosList: updatedTodoList})
   }
 
+  updateTodo = (id, newTitle) => {
+    this.setState(prevState => ({
+      todosList: prevState.todosList.map(todo =>
+        todo.id === id ? {...todo, title: newTitle} : todo,
+      ),
+    }))
+  }
+
   render() {
-    const {todosList, newTodoTitle, newTodoCount} = this.state
+    const {todosList, newTodoTitle} = this.state
     return (
       <div className="container">
         <div className="inner-container">
@@ -67,19 +90,18 @@ class SimpleTodos extends Component {
           <div className="add-todo">
             <input
               type="text"
+              className="inputtext"
               name="newTodoTitle"
               value={newTodoTitle}
               onChange={this.handleChange}
               placeholder="Enter todo title"
             />
-            <input
-              type="number"
-              name="newTodoCount"
-              value={newTodoCount}
-              onChange={this.handleChange}
-              placeholder="Enter number of todos"
-            />
-            <button onClick={this.handleAddTodo} type="button">
+
+            <button
+              className="addbutton"
+              onClick={this.handleAddTodo}
+              type="button"
+            >
               Add
             </button>
           </div>
@@ -90,6 +112,7 @@ class SimpleTodos extends Component {
                 todoDetails={todo}
                 deleteTodo={this.deleteTodo}
                 toggleComplete={this.toggleComplete}
+                updateTodo={this.updateTodo}
               />
             ))}
           </ul>

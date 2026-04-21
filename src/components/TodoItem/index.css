@@ -1,36 +1,214 @@
-/* Write your CSS here */
 .todo-item {
   list-style-type: none;
-  align-items: center;
+  margin: 12px;
+}
+
+.completed .title {
+  text-decoration: line-through;
+  color: #9e9e9e;
+}
+
+.todo-card {
   display: flex;
   justify-content: space-between;
-  padding-right: 30px;
-  background-color: antiquewhite;
-  margin: 10px;
-  border-radius: 10px;
+  align-items: center;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: linear-gradient(to right, #f3e4c8, #e6d3b3);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
-/* .inner-container {
-  background-color: white;
-} */
-.delete-btn {
-  background-color: white;
-  color: #ff0b37;
-  border: 2px solid #ff0b37;
-  padding: 10px 15px;
-  margin-bottom: 5px;
+
+.todo-card > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
+
 .title {
-  color: #000000;
-  font-size: 16px;
+  font-size: 18px;
+  color: #3a3a3a;
   font-family: 'Roboto';
 }
+
+.checkbox-input {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid red;
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+}
+
+.checkbox-input:checked {
+  background-color: red;
+}
+
+.checkbox-input:checked::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.actions-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.actions-container button {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon {
+  font-size: 14px;
+}
+
+.edit-btn {
+  background-color: #8c8c8c;
+  color: #fff;
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.delete-btn {
+  background-color: transparent;
+  color: #c0392b;
+}
+
+.edit-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 0;
+}
+
+.edit-input {
+  width: 60%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.save-btn {
+  background-color: #f57c00;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.inner-container {
+  background-color: white;
+}
+
 @media screen and (min-width: 768px) {
   .title {
     font-size: 24px;
   }
+
   .delete-btn {
     font-size: 18px;
     padding: 8px 16px 8px 16px;
     margin-left: 32px;
+  }
+}
+
+/* Small devices (tablets & mobiles) */
+@media screen and (max-width: 768px) {
+  .todo-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .todo-card > div:first-child {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .title {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .actions-container {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .actions-container button {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .edit-container {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .edit-input {
+    width: 90%;
+  }
+
+  .save-btn {
+    width: 40%;
+  }
+}
+
+/* Extra small devices (phones) */
+@media screen and (max-width: 480px) {
+  .todo-item {
+    margin: 8px;
+  }
+
+  .todo-card {
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .title {
+    font-size: 14px;
+  }
+
+  .checkbox-input {
+    width: 16px;
+    height: 16px;
+  }
+
+  .actions-container {
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .actions-container button {
+    font-size: 12px;
+    padding: 6px;
+  }
+
+  .edit-input {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .save-btn {
+    width: 50%;
+    font-size: 14px;
   }
 }

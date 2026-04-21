@@ -1,4 +1,5 @@
 import {Component} from 'react'
+
 import './index.css'
 
 class TodoItem extends Component {
@@ -13,10 +14,14 @@ class TodoItem extends Component {
   }
 
   handleSave = () => {
-    // const {todoDetails} = this.props
-    // const {updatedTitle} = this.state
+    const {todoDetails} = this.props
+    const {updatedTitle} = this.state
+    const {updateTodo} = this.props
+
+    if (updatedTitle.trim() === '') return
+
+    updateTodo(todoDetails.id, updatedTitle)
     this.setState({editing: false})
-    // Call a function to save updated title (not implemented in this code)
   }
 
   handleChange = e => {
@@ -31,31 +36,50 @@ class TodoItem extends Component {
         className={todoDetails.completed ? 'todo-item completed' : 'todo-item'}
       >
         {editing ? (
-          <>
+          <div className="edit-container">
             <input
               type="text"
+              className="edit-input"
               value={updatedTitle}
               onChange={this.handleChange}
             />
-            <button onClick={this.handleSave} type="button">
+            <button
+              onClick={this.handleSave}
+              type="button"
+              className="save-btn"
+            >
               Save
             </button>
-          </>
+          </div>
         ) : (
-          <>
-            <input
-              type="checkbox"
-              checked={todoDetails.completed}
-              onChange={() => toggleComplete(todoDetails.id)}
-            />
-            <p className="title">{todoDetails.title}</p>
-            <button onClick={this.handleEdit} type="button">
-              Edit
-            </button>
-            <button onClick={() => deleteTodo(todoDetails.id)} type="button">
-              Delete
-            </button>
-          </>
+          <div className="todo-card">
+            <div>
+              <input
+                type="checkbox"
+                className="checkbox-input"
+                checked={todoDetails.completed}
+                onChange={() => toggleComplete(todoDetails.id)}
+              />
+              <p className="title">{todoDetails.title}</p>
+            </div>
+            <div className="actions-container">
+              <button
+                onClick={this.handleEdit}
+                type="button"
+                className="edit-btn"
+              >
+                Edit
+              </button>
+
+              <button
+                onClick={() => deleteTodo(todoDetails.id)}
+                type="button"
+                className="delete-btn"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
         )}
       </li>
     )
